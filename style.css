@@ -48,6 +48,11 @@ body.name-reveal-open { overflow: hidden; }
   text-align: center;
   box-shadow: 0 24px 90px rgba(40, 16, 52, .25);
 }
+.name-reveal-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+.name-reveal-confetti[hidden] { display: none; }
+.name-reveal-close { z-index: 2; }
+.name-reveal-launcher { max-width: calc(100vw - 40px); }
+.name-reveal-launcher small { font-variant-numeric: tabular-nums; }
 .name-reveal-dialog::backdrop { background: rgba(34, 18, 45, .6); backdrop-filter: blur(5px); }
 .name-reveal-close {
   position: absolute;
@@ -66,6 +71,9 @@ body.name-reveal-open { overflow: hidden; }
 .name-reveal-eyebrow { font-size: .65rem; letter-spacing: 1.5px; margin: 12px 0; color: #96567b; }
 .name-reveal-dialog h2 { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1.25; margin-bottom: 16px; }
 #nameRevealDescription { font-size: .9rem; }
+.revealed-baby-name { font-family: 'Playfair Display', 'Noto Sans Telugu', serif; font-size: clamp(2.5rem, 9vw, 4.5rem); line-height: 1.35; color: #ad487e; overflow-wrap: anywhere; margin: 28px 0; animation: name-bloom 1.4s ease both; }
+@keyframes name-bloom { from { opacity: 0; transform: translateY(20px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .revealed-baby-name { animation: none; } }
 .name-reveal-countdown { margin: 24px 0; padding: 16px; background: white; border-radius: 18px; }
 .name-reveal-countdown strong { display: block; font-size: 2.8rem; line-height: 1.2; color: #ad487e; }
 .name-reveal-countdown span { font-size: .8rem; }

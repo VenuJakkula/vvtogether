@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; background: linear-gradient(135deg, #fff7fb, #eee8fa); color: #56364e; font: 16px/1.7 system-ui, sans-serif; min-height: 100vh; }
+main { max-width: 680px; margin: auto; padding: clamp(24px, 5vw, 48px); background: #fffafc; border: 1px solid #efd3e3; border-radius: 28px; box-shadow: 0 20px 70px #56364e12; }
+a { color: #843660; }
+h1 { font: 2.6rem/1.2 Georgia, serif; }
+.eyebrow { font-size: .75rem; letter-spacing: .15em; color: #96567b; margin-top: 32px; }
+aside { background: #f5edf7; border-radius: 14px; padding: 16px; margin: 24px 0; font-size: .9rem; }
+label { display: block; font-weight: 600; }
+input[type="password"], input[type="text"], input[type="datetime-local"] { width: 100%; margin: 8px 0; padding: 14px; border: 1px solid #bfa3b4; border-radius: 10px; font: inherit; }
+.check { font-size: .9rem; font-weight: 400; }
+.hint { font-size: .85rem; color: #77596d; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+button { padding: 12px 18px; border: 1px solid #843660; border-radius: 12px; background: #843660; color: white; cursor: pointer; font: inherit; }
+.secondary { background: white; color: #843660; }
+:focus-visible { outline: 3px solid #9450b0; outline-offset: 3px; }
+#saveStatus { min-height: 1.7em; font-weight: 600; }
+dialog { width: min(720px, calc(100% - 32px)); max-height: 90dvh; overflow: auto; border: 1px solid #efd3e3; border-radius: 28px; padding: 32px; text-align: center; background: #fff7fc; color: #56364e; }
+dialog::backdrop { background: #22122daa; }
+h2 { font: clamp(2.2rem, 8vw, 5rem)/1.3 Georgia, serif; color: #ad487e; overflow-wrap: anywhere; }

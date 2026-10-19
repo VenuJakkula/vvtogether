@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Name reveal settings · Venu &amp; Vasavi</title>
+  <link rel="stylesheet" href="reveal-settings.css">
+  <script src="reveal-settings.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="index.html">← Back to our family</a>
+    <p class="eyebrow">A LITTLE SECRET, SAFELY KEPT</p>
+    <h1>Her beautiful name</h1>
+    <p>Set her name and reveal time, then test the countdown before deploying.</p>
+    <aside>This saves only in this browser on this device. Use the same browser and website address for the presentation. The password is a browser-only gate, not secure account protection. Clearing site data removes the saved name and time. Deploying these files does not copy browser settings to other devices.</aside>
+    <form id="settingsForm">
+      <label for="babyName">Baby’s name in English</label>
+      <input id="babyName" name="babyName" lang="en" type="password" maxlength="120" required autocomplete="off" placeholder="Enter her English name">
+      <label for="babyNameTelugu">Baby’s name in Telugu / తెలుగులో పేరు</label>
+      <input id="babyNameTelugu" name="babyNameTelugu" lang="te" type="password" maxlength="120" required autocomplete="off" placeholder="తెలుగులో పేరు నమోదు చేయండి">
+      <label class="check"><input id="showName" type="checkbox"> Show name</label>
+      <p class="hint">Enter both spellings exactly as you want them displayed.</p>
+      <label for="revealTime">Reveal date and time (IST)</label>
+      <input id="revealTime" name="revealTime" type="datetime-local" step="1" required aria-describedby="timeHint">
+      <p id="timeHint" class="hint">Always interpreted as India Standard Time (UTC+05:30). A past time reveals the saved name immediately.</p>
+      <button type="button" id="testTimeButton" class="secondary">Set time to one minute from now</button>
+      <button type="button" id="resetTimeButton" class="secondary">Restore October 22, noon IST</button>
+      <label for="settingsPassword">Password to save or clear settings</label>
+      <input id="settingsPassword" name="settingsPassword" type="password" required autocomplete="off">
+      <div class="actions">
+        <button type="submit">Save name and time</button>
+        <button type="button" id="previewButton" class="secondary">Preview presentation</button>
+        <button type="button" id="clearButton" class="secondary">Clear saved settings</button>
+      </div>
+    </form>
+    <p id="saveStatus" role="status" aria-live="polite"></p>
+    <p class="hint">To test: choose one minute from now, enter both names and your password, save, then open the family page and keep it open. The presentation opens when the countdown ends. Restore your event time and save again after testing. Preview presentation shows the names immediately without saving.</p>
+    <a href="index.html">Open family page for the reveal →</a>
+  </main>
+  <dialog id="preview" aria-labelledby="previewTitle">
+    <button id="closePreview" class="secondary" autofocus>Close preview</button>
+    <p class="eyebrow">PREVIEW · ONLY ON THIS SCREEN</p>
+    <p>Introducing our little girl</p>
+    <h2 id="previewTitle" lang="te"></h2>
+    <p id="previewEnglish" lang="en"></p>
+    <p>A tiny name. A lifetime of love. 💕</p>
+  </dialog>
+</body>
+</html>
