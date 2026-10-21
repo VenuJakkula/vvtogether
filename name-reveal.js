@@ -5,6 +5,7 @@
   const label = document.getElementById('nameRevealCountdownLabel');
   const defaultRevealDate = new Date('2026-10-22T12:00:00+05:30').getTime();
   let presented = false;
+  let settingsLoaded = false;
   let previousRevealDate;
   let revealDate = defaultRevealDate;
   let dateLabel = '';
@@ -91,13 +92,9 @@
   motion.addEventListener('change', syncBlasters);
 
   function updatePresentation(remaining) {
-    let name = '';
-    let teluguName = '';
-    try {
-      const saved = JSON.parse(localStorage.getItem('vvtogether.babyNames') || 'null');
-      name = typeof saved?.english === 'string' ? saved.english.trim() : (localStorage.getItem('vvtogether.babyName') || '').trim();
-      teluguName = typeof saved?.telugu === 'string' ? saved.telugu.trim() : '';
-    } catch { /* Countdown works without storage. */ }
+    const saved = window.RevealConfig.current();
+    const name = saved.english.trim();
+    const teluguName = saved.telugu.trim();
     const ready = remaining === 0 && Boolean(name);
     document.getElementById('nameRevealPresentation').hidden = !ready;
     dialog.querySelector('.name-reveal-countdown').hidden = ready;
@@ -118,11 +115,8 @@
   }
 
   function updateCountdown() {
-    revealDate = defaultRevealDate;
-    try {
-      const saved = JSON.parse(localStorage.getItem('vvtogether.babyNames') || 'null');
-      if (typeof saved?.revealAt === 'string' && Number.isFinite(Date.parse(saved.revealAt))) revealDate = Date.parse(saved.revealAt);
-    } catch { /* Use the event time when storage is unavailable. */ }
+    if (!settingsLoaded) return;
+    revealDate = Date.parse(window.RevealConfig.current().revealAt) || defaultRevealDate;
     if (revealDate !== previousRevealDate) {
       presented = false;
       previousRevealDate = revealDate;
@@ -142,6 +136,7 @@
     launcher.querySelector('small').textContent = remaining > 0
       ? `Name reveal in ${days.textContent}`
       : 'The reveal time has arrived!';
+    if (window.RevealConfig.testMode) launcher.querySelector('small').textContent += ' (test draft)';
     launcher.title = `Name reveal - ${dateLabel}`;
     label.textContent = remaining > 0
       ? `until her name reveal - ${dateLabel}`
@@ -165,8 +160,19 @@
     document.body.classList.remove('name-reveal-open');
     launcher.focus();
   });
-  updateCountdown();
+  async function refreshSettings() {
+    try {
+      await window.RevealConfig.load();
+      launcher.removeAttribute('data-settings-error');
+    } catch {
+      launcher.setAttribute('data-settings-error', 'Shared settings could not be refreshed');
+    }
+    settingsLoaded = true;
+    updateCountdown();
+  }
+  refreshSettings();
   window.setInterval(updateCountdown, 1000);
+  window.setInterval(refreshSettings, 30000);
   window.addEventListener('storage', updateCountdown);
   window.addEventListener('pagehide', stopBlasters);
   document.addEventListener('visibilitychange', updateCountdown);

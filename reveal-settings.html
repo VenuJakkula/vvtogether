@@ -6,7 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Name reveal settings · Venu &amp; Vasavi</title>
   <link rel="stylesheet" href="reveal-settings.css?v=c6b8c82">
-  <script src="reveal-settings.js?v=c6b8c82" defer></script>
+  <script src="reveal-config.js?v=sheets-2" defer></script>
+  <script src="reveal-settings.js?v=shared-1" defer></script>
 </head>
 <body>
   <main>
@@ -14,7 +15,8 @@
     <p class="eyebrow">A LITTLE SECRET, SAFELY KEPT</p>
     <h1>Her beautiful name</h1>
     <p>Set her name and reveal time, then test the countdown before deploying.</p>
-    <aside>This saves only in this browser on this device. Use the same browser and website address for the presentation. The password is a browser-only gate, not secure account protection. Clearing site data removes the saved name and time. Deploying these files does not copy browser settings to other devices.</aside>
+    <aside>Shared settings can be loaded from Google Sheets. Once the published CSV link is configured, edit the English name, Telugu name and reveal time in the sheet to update every visitor. This form saves local test drafts only. A published sheet is public, including the name before reveal time.</aside>
+    <p class="hint">Connected sheet columns: <code>english_name</code>, <code>telugu_name</code>, <code>time_countdown</code>, with one data row. Use <code>DD/MM/YYYY HH:mm:ss</code> in IST (24-hour clock). The template column names below also work. Use Plain text for the time, for example <code>2026-10-22T12:00:00+05:30</code>. <a href="reveal-sheet-template.csv" download>Download sheet template</a>. Configure the published CSV URL in <code>reveal-source.json</code> once, then deploy. Updates are checked every 30 seconds; Google publishing may add a delay.</p>
     <form id="settingsForm">
       <label for="babyName">Baby’s name in English</label>
       <input id="babyName" name="babyName" lang="en" type="password" maxlength="120" required autocomplete="off" placeholder="Enter her English name">
@@ -30,13 +32,15 @@
       <label for="settingsPassword">Password to save or clear settings</label>
       <input id="settingsPassword" name="settingsPassword" type="password" required autocomplete="off">
       <div class="actions">
-        <button type="submit">Save name and time</button>
+        <button type="submit">Save test draft</button>
+        <button type="button" id="exportButton" class="secondary">Download shared settings</button>
+        <a href="index.html?revealTest=1">Test countdown with draft</a>
         <button type="button" id="previewButton" class="secondary">Preview presentation</button>
-        <button type="button" id="clearButton" class="secondary">Clear saved settings</button>
+        <button type="button" id="clearButton" class="secondary">Clear test draft</button>
       </div>
     </form>
     <p id="saveStatus" role="status" aria-live="polite"></p>
-    <p class="hint">To test: choose one minute from now, enter both names and your password, save, then open the family page and keep it open. The presentation opens when the countdown ends. Restore your event time and save again after testing. Preview presentation shows the names immediately without saving.</p>
+    <p class="hint">To test: choose one minute from now, enter both names and your password, save the test draft, then use ?Test countdown with draft?. The normal family page always uses the published settings for all visitors. For the real event, restore the event time and download shared settings for deployment.</p>
     <a href="index.html">Open family page for the reveal →</a>
   </main>
   <dialog id="preview" aria-labelledby="previewTitle">

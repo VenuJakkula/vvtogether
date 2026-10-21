@@ -16,10 +16,39 @@
     input.value = saved?.english || localStorage.getItem('vvtogether.babyName') || '';
     telugu.value = saved?.telugu || '';
     if (typeof saved?.revealAt === 'string' && Number.isFinite(Date.parse(saved.revealAt))) time.value = istInput(Date.parse(saved.revealAt));
-    status.textContent = input.value ? 'A name is saved in this browser. You can change it below.' : 'No name saved yet.';
+    status.textContent = input.value ? 'A test draft is saved in this browser.' : 'No test draft saved yet.';
   } catch {
     status.textContent = 'Browser storage is unavailable. Allow site storage to save a name.';
   }
+  let edited = false;
+  document.getElementById('settingsForm').addEventListener('input', () => { edited = true; });
+  window.RevealConfig.load().then(shared => {
+    if (edited || input.value || telugu.value) return;
+    input.value = shared.english;
+    telugu.value = shared.telugu;
+    time.value = istInput(Date.parse(shared.revealAt));
+    status.textContent = 'Published settings loaded. Download an updated file to change them for everyone.';
+  }).catch(() => {
+    status.textContent = 'Could not load published settings. You can still prepare a draft and download the shared file.';
+  });
+  document.getElementById('exportButton').addEventListener('click', () => {
+    if (!allowed()) return;
+    if (!input.value.trim() || !telugu.value.trim() || !time.value || !Number.isFinite(Date.parse(time.value + '+05:30'))) {
+      status.textContent = 'Enter both names and a valid reveal time before downloading.';
+      return;
+    }
+    const settings = { english: input.value.trim(), telugu: telugu.value.trim(), revealAt: time.value + '+05:30' };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(settings, null, 2) + '\n'], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'reveal-config.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    password.value = '';
+    status.textContent = 'Downloaded reveal-config.json. Replace the repository file, commit and push to publish for everyone.';
+  });
   document.getElementById('showName').addEventListener('change', event => {
     input.type = event.target.checked ? 'text' : 'password';
     telugu.type = input.type;
@@ -42,7 +71,7 @@
       localStorage.setItem(key, JSON.stringify({ english: name, telugu: teluguName, revealAt }));
       localStorage.removeItem('vvtogether.babyName');
       password.value = '';
-      status.textContent = 'Name and reveal time saved for ' + time.value.replace('T', ' at ') + ' IST. Open the family page to test the countdown.';
+      status.textContent = 'Test draft saved for ' + time.value.replace('T', ' at ') + ' IST. Use Test countdown with draft. Download shared settings to publish for everyone.';
     } catch {
       status.textContent = 'Could not save. Check that browser site storage is enabled.';
     }
@@ -56,14 +85,14 @@
       telugu.value = '';
       password.value = '';
       time.value = defaultTime;
-      status.textContent = 'Saved settings cleared. Countdown restored to October 22, 2026, noon IST.';
+      status.textContent = 'Test draft cleared. Published settings are unchanged.';
     } catch {
       status.textContent = 'Could not clear browser storage.';
     }
   });
   document.getElementById('testTimeButton').addEventListener('click', () => {
     time.value = istInput(Date.now() + 60000);
-    status.textContent = 'Test time selected. Save name and time, then open the family page.';
+    status.textContent = 'Test time selected. Save test draft, then use Test countdown with draft.';
   });
   document.getElementById('resetTimeButton').addEventListener('click', () => {
     time.value = defaultTime;
