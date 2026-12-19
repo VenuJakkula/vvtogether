@@ -1,6 +1,7 @@
 /**
  * Vamika's monthly photos: a tiny read-only feed for the family page.
- * Paste into https://script.google.com (New project), set FOLDER_ID, then
+ * Paste into https://script.google.com (New project). FOLDER_ID below is already
+ * your "Vamika – Monthly Celebrations" folder. Then
  * Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone.
  * Copy the /exec URL into vamika/config.js > monthlyPhotos.appsScriptUrl.
  *
@@ -8,7 +9,7 @@
  * is typical: "Month 01", "Month 02", … "Birthday"). It only returns file
  * IDs, names and dates, never the files themselves.
  */
-const FOLDER_ID = "PASTE_YOUR_DRIVE_FOLDER_ID_HERE";
+const FOLDER_ID = "1kKVxE5Iv5LTlDain-HumUvSFoioAB5yg";
 const CACHE_SECONDS = 600; // Google-side cache, 10 minutes
 
 function doGet() {

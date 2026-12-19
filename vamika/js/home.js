@@ -141,48 +141,46 @@
     img.src = primary; if (alt) img.onerror = () => { img.onerror = null; img.src = alt; };
   }
 
-  function renderMonths(by = {}) {
-    const grid = $("#month-grid"), now = new Date(), done = monthsOld(now);
+  // Only months that have photos are shown. An empty month stays hidden until its photos land in Drive.
+  function renderMonths(by = {}, loaded = true) {
+    const grid = $("#month-grid"), now = new Date();
     grid.innerHTML = "";
-    for (let n = 1; n <= 12; n++) {
-      const day = monthDay(n), photos = by[n] || [], passed = day <= now;
-      const isToday = passed && now - day < DAY, isNext = n === done + 1;
-      const el = document.createElement(photos.length ? "button" : "div");
-      el.className = "month reveal" + (n === 12 ? " birthday" : "") + (photos.length ? " has-photo" : passed ? " waiting" : " future") + (isNext ? " next" : "") + (isToday ? " today" : "");
+    const months = Object.keys(by).map(Number).filter(n => n >= 1 && n <= 12 && by[n].length).sort((a, b) => a - b);
+    grid.classList.toggle("empty", !months.length);
+    if (!months.length) {
+      if (loaded) grid.innerHTML = `<div class="month-empty reveal"><span aria-hidden="true">📸</span><p>Her monthly photos will appear here soon.</p></div>`;
+      observe(grid); return;
+    }
+    months.forEach(n => {
+      const day = monthDay(n), photos = by[n], isToday = day <= now && now - day < DAY;
+      const el = document.createElement("button");
+      el.className = "month reveal has-photo" + (n === 12 ? " birthday" : "") + (isToday ? " today" : "");
       el.setAttribute("role", "listitem");
-      const days = Math.ceil((day - now) / DAY);
-      const state = photos.length ? (photos[0].caption || "Tap to see the photos") :
-        isToday ? "🎉 It's today! Photos soon" :
-        passed ? "📸 Photo coming soon" :
-        isNext ? `⏳ In ${days} day${days === 1 ? "" : "s"}` : `In ${days} days`;
       el.innerHTML = `
-        ${photos.length ? `<span class="cover"><img alt="" loading="lazy"></span>${photos.length > 1 ? `<span class="count">${photos.length} photos</span>` : ""}` : `<span class="m-icon" aria-hidden="true">${ICONS[n]}</span>`}
+        <span class="cover"><img alt="" loading="lazy"></span>${photos.length > 1 ? `<span class="count">${photos.length} photos</span>` : ""}
         <span class="m-body">
           <span class="m-num">${n === 12 ? "First Birthday" : n}${n === 12 ? "" : `<small>${n === 1 ? "month" : "months"}</small>`}</span>
           <span class="m-date">${fmt(day)}</span>
-          <span class="m-state">${state}</span>
+          <span class="m-state">${esc(photos[0].caption) || (photos.length > 1 ? "Tap to see the photos" : "Tap to open")}</span>
         </span>`;
-      if (photos.length) {
-        imgWithFallback($(".cover img", el), photos[0].thumb, photos[0].altThumb);
-        el.setAttribute("aria-label", `Month ${n} celebration, ${photos.length} photo${photos.length > 1 ? "s" : ""}`);
-        el.addEventListener("click", () => openLightbox(photos, 0, n === 12 ? "First birthday" : `Month ${n}`));
-      }
+      imgWithFallback($(".cover img", el), photos[0].thumb, photos[0].altThumb);
+      el.setAttribute("aria-label", `${n === 12 ? "First birthday" : "Month " + n} celebration, ${photos.length} photo${photos.length > 1 ? "s" : ""}`);
+      el.addEventListener("click", () => openLightbox(photos, 0, n === 12 ? "First birthday" : `Month ${n}`));
       grid.appendChild(el);
-    }
+    });
     observe(grid);
   }
+  const esc = t => String(t || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  renderMonths();
+  renderMonths({}, false);
   (async () => {
     const status = $("#drive-status");
     const files = await fetchDriveFiles();
-    if (files === null) { status.textContent = ""; return; }
-    const by = groupByMonth(files);
-    renderMonths(by);
+    const by = groupByMonth(files || []);
+    renderMonths(by, true);
     const total = Object.values(by).reduce((a, b) => a + b.length, 0);
-    status.textContent = total ? `${total} photo${total > 1 ? "s" : ""} so far · new ones appear here automatically` : "Photos will appear here after each celebration";
+    status.textContent = total ? `${total} photo${total > 1 ? "s" : ""} so far · a new month appears here after each celebration` : "";
   })();
-  if ((MP.local || []).length && !MP.appsScriptUrl && !MP.apiKey) renderMonths(groupByMonth([]));
 
   // ---------- LIGHTBOX ----------
   const lb = $("#lightbox"), lbImg = $("#lb-img"), lbCap = $("#lb-cap");
