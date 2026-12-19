@@ -281,24 +281,25 @@
   });
 
   // ---------- HER PEOPLE (kinship cards) ----------
+  const PP = "vamika/photos/people/";
   const KIN = [
-    { e: "👩", who: "Vasavi", rel: "her mother", te: "అమ్మ", en: "Amma" },
-    { e: "👨", who: "Venu", rel: "her father", te: "నాన్న", en: "Nanna" },
-    { e: "👴👵", who: "Nanna's parents", rel: "Narsimha & Laxmi", te: "తాతయ్య & నానమ్మ", en: "Tatayya & Nanamma" },
-    { e: "👴👵", who: "Amma's parents", rel: "her maternal grandparents", te: "తాతయ్య & అమ్మమ్మ", en: "Tatayya & Ammamma" },
-    { e: "🧓", who: "Nanna's grandmothers", rel: "her great-grandmothers", te: "తాతమ్మ", en: "Thathamma" },
-    { e: "👩‍❤️‍👨", who: "Nanna's sister & her husband", rel: "her aunt & uncle", te: "అత్తమ్మ & మామయ్య", en: "Atthamma & Mamayya" },
-    { e: "👩‍❤️‍👨", who: "Amma's elder sister & her husband", rel: "her aunt & uncle", te: "పెద్దమ్మ & పెద్దనాన్న", en: "Peddamma & Peddananna" },
-    { e: "🧑", who: "Amma's brother", rel: "her uncle", te: "మామయ్య", en: "Mamayya" },
-    { e: "👴👵", who: "Nanna's babai & pinni", rel: "her grand-uncle & grand-aunt", te: "చిన్న తాతయ్య & చిన్న నానమ్మ", en: "Chinna Tatayya & Chinna Nanamma" },
-    { e: "🧑👩", who: "Their son & daughter", rel: "Nanna's cousins", te: "బాబాయ్ & అత్తమ్మ", en: "Babai & Atthamma" },
-    { e: "👴👵", who: "Nanna's mama & his wife", rel: "her grand-uncle & grand-aunt", te: "చిన్న తాతయ్య & చిన్న అమ్మమ్మ", en: "Chinna Tatayya & Chinna Ammamma" },
-    { e: "🫶", who: "Every friend who blesses her", rel: "her extended family", te: "మా బంధుమిత్రులు", en: "Family, forever" }
+    { img: "photos/mother.png", pos: "50% 20%", who: "Vasavi", rel: "her mother", te: "అమ్మ", en: "Amma" },
+    { img: "photos/father.png", pos: "50% 20%", who: "Venu", rel: "her father", te: "నాన్న", en: "Nanna" },
+    { img: PP + "nanna-parents.jpg", who: "Nanna's parents", rel: "Narsimha & Laxmi", te: "తాతయ్య & నానమ్మ", en: "Tatayya & Nanamma" },
+    { img: PP + "amma-parents.jpg", who: "Amma's parents", rel: "her maternal grandparents", te: "తాతయ్య & అమ్మమ్మ", en: "Tatayya & Ammamma" },
+    { img: PP + "thathammas.jpg", who: "Nanna's grandmothers", rel: "her great-grandmothers", te: "తాతమ్మ", en: "Thathamma" },
+    { img: PP + "atthamma-mamayya.jpg", who: "Nanna's sister & her husband", rel: "her aunt & uncle", te: "అత్తమ్మ & మామయ్య", en: "Atthamma & Mamayya" },
+    { img: PP + "peddamma-peddananna.jpg", who: "Amma's elder sister & her husband", rel: "her aunt & uncle", te: "పెద్దమ్మ & పెద్దనాన్న", en: "Peddamma & Peddananna" },
+    { img: PP + "mamayya-atthamma.jpg", who: "Amma's brother & his wife", rel: "her uncle & aunt", te: "మామయ్య & అత్తమ్మ", en: "Mamayya & Atthamma" },
+    { img: PP + "chinna-tatayya-nanamma.jpg", who: "Nanna's babai & pinni", rel: "her grand-uncle & grand-aunt", te: "చిన్న తాతయ్య & చిన్న నానమ్మ", en: "Chinna Tatayya & Chinna Nanamma" },
+    { img: PP + "chinna-tatayya-nanamma.jpg", who: "Their son & daughter", rel: "Nanna's cousins", te: "బాబాయ్ & అత్తమ్మ", en: "Babai & Atthamma" },
+    { img: PP + "chinna-tatayya-ammamma.jpg", who: "Nanna's mama & his wife", rel: "her grand-uncle & grand-aunt", te: "చిన్న తాతయ్య & చిన్న అమ్మమ్మ", en: "Chinna Tatayya & Chinna Ammamma" },
+    { img: PP + "family-friends.jpg", who: "Every friend who blesses her", rel: "her extended family", te: "మా బంధుమిత్రులు", en: "Family, forever" }
   ];
   const kg = $("#kin-grid");
   KIN.forEach(k => {
     const b = document.createElement("button"); b.className = "kin reveal"; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `<span class="kin-in"><span class="kin-f"><span class="e">${k.e}</span><p>${k.who}</p><small>${k.rel}</small></span><span class="kin-b"><span class="te" lang="te">${k.te}</span><span class="en">${k.en}</span></span></span>`;
+    b.innerHTML = `<span class="kin-in"><span class="kin-f"><img src="${k.img}" alt="${k.who}" loading="lazy" style="object-position:${k.pos || "50% 35%"}"><span class="kin-t"><p>${k.who}</p><small>${k.rel}</small></span></span><span class="kin-b"><span class="te" lang="te">${k.te}</span><span class="en">${k.en}</span></span></span>`;
     b.onclick = () => { const f = b.classList.toggle("flip"); b.setAttribute("aria-pressed", f); };
     b.setAttribute("aria-label", `${k.who}: Vamika calls you ${k.en}`);
     kg.appendChild(b);
