@@ -25,9 +25,14 @@ window.VAMIKA_CONFIG = {
     apiKey: "",          // Option B only
     folderId: "",        // Option B only
     cacheMinutes: 20,    // how long a visitor's browser re-uses the list
-    // Optional: photos hosted in this repo instead of Drive
-    // local: [{ month: 1, src: "vamika/photos/months/01.jpg", caption: "Month 1" }]
-    local: []
+    // Photos kept in this repo. Used for a month only until Drive has photos for that month.
+    local: [
+      { month: 1, src: "vamika/photos/months/01-1.jpg", caption: "" },
+      { month: 1, src: "vamika/photos/months/01-2.jpg", caption: "" },
+      { month: 2, src: "vamika/photos/months/02-3.jpg", caption: "" },
+      { month: 2, src: "vamika/photos/months/02-1.jpg", caption: "" },
+      { month: 2, src: "vamika/photos/months/02-2.jpg", caption: "" }
+    ]
   },
 
   /* --- CRADLE CEREMONY ALBUM (temporary draft from the print PDF) ---------

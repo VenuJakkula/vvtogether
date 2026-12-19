@@ -127,13 +127,16 @@
 
   function groupByMonth(files) {
     const by = {};
+    const driveMonths = new Set();
     (files || []).forEach(f => {
       const n = monthFromName(f.folder) ?? monthFromName(f.name) ?? monthFromDate(f.created);
       if (!n) return;
+      driveMonths.add(n);
       (by[n] ||= []).push({ src: driveImg(f.id, 1600), thumb: driveImg(f.id, 700), alt: driveAlt(f.id, 1600), altThumb: driveAlt(f.id, 700), caption: cleanCaption(f.name, f.description), name: f.name || "" });
     });
-    (MP.local || []).forEach(p => { if (p.month >= 1 && p.month <= 12) (by[p.month] ||= []).push({ src: p.src, thumb: p.src, caption: p.caption || "", name: p.src }); });
     Object.values(by).forEach(a => a.sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })));
+    // Repo photos fill in only for months that Drive doesn't have yet (no duplicates), in the order listed.
+    (MP.local || []).forEach(p => { if (p.month >= 1 && p.month <= 12 && !driveMonths.has(p.month)) (by[p.month] ||= []).push({ src: p.src, thumb: p.src, caption: p.caption || "", name: p.src }); });
     return by;
   }
 
